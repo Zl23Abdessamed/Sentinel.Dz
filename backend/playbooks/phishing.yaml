@@ -1,0 +1,17 @@
+id: phishing_p2
+name_fr: "Phishing — saisie de credentials"
+version: "1.0"
+description_fr: "Réponse standard à un signalement de phishing avec saisie probable de mot de passe."
+applies_to:
+  - { category: PHISHING, severity: P2 }
+  - { category: PHISHING, severity: P3 }
+  - { category: PHISHING, severity: P4 }
+steps:
+  - { step_fr: "Réinitialiser le mot de passe du compte affecté immédiatement", role: "RESPONDER", sla_minutes: 15 }
+  - { step_fr: "Activer MFA sur le compte si absent", role: "RESPONDER", sla_minutes: 30 }
+  - { step_fr: "Bloquer le domaine d'origine au niveau du mail gateway", role: "RESPONDER", sla_minutes: 60 }
+  - { step_fr: "Notifier l'utilisateur et collecter le récit complet", role: "RESPONDER", sla_minutes: 30 }
+  - { step_fr: "Vérifier les connexions récentes du compte (24h)", role: "RESPONDER", sla_minutes: 45 }
+regulatory_refs:
+  - "Loi 18-07 Art. 38"
+  - "Décret 26-07"

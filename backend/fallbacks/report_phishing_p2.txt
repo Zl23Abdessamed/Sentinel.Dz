@@ -1,0 +1,51 @@
+## ملخص تنفيذي
+
+في تاريخ 2 ماي 2026، أبلغت السيدة أمل بن علي، موظفة إدارية في قسم المحاسبة بجامعة الجزائر، عن نقرها على رابط من رسالة بريد إلكتروني تدّعي أنها صادرة عن وزارة التعليم العالي والبحث العلمي، وقامت بإدخال كلمة مرورها على الصفحة المقصودة. تم تصنيف الحادث بدرجة P2 وتطبيق سيناريو الاستجابة المعتمد. لم يتم تأكيد أي وصول غير مصرح به بعد هذا التاريخ، وتم إعادة تعيين كلمة المرور وتفعيل المصادقة متعددة العوامل خلال الساعة الأولى. تم إخطار CNDP وفقًا لأحكام المادة 38 من القانون 18-07.
+
+## 1. Identification
+
+- Identifiant incident: INC-2026-DEMO
+- Date du signalement: 2 mai 2026, 07:50 UTC+1
+- Canal de signalement: WEB (interface ARS, transcription vocale Darija)
+- Sévérité: P2 (élevée)
+- Catégorie: PHISHING (compromission probable d'identifiants)
+- Institution affectée: Université d'Alger
+- Département: Comptabilité
+
+## 2. Description factuelle
+
+Le 2 mai 2026 à 07:42, la signalante a reçu un courriel se présentant comme émanant du Ministère de l'Enseignement Supérieur et de la Recherche Scientifique, l'invitant à mettre à jour ses identifiants institutionnels via un lien hypertexte. La signalante a cliqué sur le lien et saisi son nom d'utilisateur ainsi que son mot de passe sur la page d'authentification présentée. Le signalement a été émis huit minutes après l'incident via l'interface vocale ARS, déclenchant le délai de grâce de dix minutes prévu par la politique interne.
+
+L'analyse du contenu a permis d'associer le signalement à la campagne identifiée sous le nom "Faux Ministère ESRS — mise à jour identifiants", quatorzième signalement du mois courant relatif à cette campagne.
+
+## 3. Mesures prises
+
+Conformément au playbook phishing_p2 du référentiel SENTINEL.DZ:
+
+- Réinitialisation immédiate du mot de passe du compte affecté (RESPONDER, T+12 minutes — SLA 15 minutes respecté)
+- Activation de la MFA sur le compte (RESPONDER, T+22 minutes — SLA 30 minutes respecté)
+- Vérification des connexions des dernières 24 heures (RESPONDER, T+38 minutes) — aucune connexion anormale détectée
+- Blocage du domaine d'origine au niveau du mail gateway (RESPONDER, T+55 minutes — SLA 60 minutes respecté)
+- Notification de l'équipe RSSI et du DPO via la chaîne d'escalade
+
+## 4. Impact évalué
+
+Aucune donnée personnelle ou sensible n'a été exfiltrée à la connaissance de l'équipe de réponse. Le compte compromis disposait de privilèges standard (consultation et modification de documents administratifs internes). La fenêtre d'exposition est estimée à environ huit minutes entre la saisie des identifiants et la réinitialisation effective du mot de passe. Aucun mouvement latéral ni création de règle de transfert automatique n'a été observé sur la boîte mail.
+
+## 5. Conformité réglementaire
+
+Le présent incident relève des dispositions suivantes:
+
+- **Loi 18-07** Art. 38 — Notification de la CNDP sous 72 heures en cas de violation de données à caractère personnel. La notification a été déposée le 2 mai 2026 à 09:15 UTC+1, soit dans les délais réglementaires.
+- **Décret 26-07** — Coordination ASSI pour les institutions publiques. ASSI a été informée par voie officielle le même jour.
+- **Loi 09-04** modifiée 16-02 — Cybercriminalité. Les éléments de preuve (en-têtes du courriel d'origine, capture du domaine de phishing, journaux d'authentification) sont conservés dans la Boîte Noire SENTINEL.DZ pour transmission éventuelle à DZ-CERT.
+
+## 6. Recommandations
+
+- Diffuser un bulletin d'alerte interne décrivant la campagne "Faux Ministère ESRS" à l'ensemble du personnel administratif de l'institution sous 24 heures.
+- Renforcer la formation continue sur la reconnaissance des courriels frauduleux usurpant l'identité d'institutions publiques algériennes.
+- Étendre le blocage du domaine d'origine au niveau de l'ensemble des passerelles mail des autres institutions partenaires via la coordination ASSI.
+- Activer la surveillance renforcée du compte affecté pendant 30 jours (alerte sur toute connexion depuis une géographie inhabituelle).
+- Évaluer le déploiement d'un mécanisme de bannière "External Sender" pour tout courriel provenant de l'extérieur du tenant institutionnel.
+
+— Rapport généré par SENTINEL.DZ · Boîte Noire SHA-256 vérifiée

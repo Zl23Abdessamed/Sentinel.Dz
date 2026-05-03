@@ -1,0 +1,10 @@
+{
+  "steps": [
+    { "tool": "check_known_phishing_campaigns", "args": { "keyword": "ministère" }, "delay_ms": 600 },
+    { "tool": "get_user_context", "args": { "email": "amel.benali@univ-alger.dz" }, "delay_ms": 800 },
+    { "tool": "lookup_regulatory_requirement", "args": { "scenario": "phishing" }, "delay_ms": 700 },
+    { "tool": "get_real_incident_memory", "args": { "category": "PHISHING" }, "delay_ms": 600 }
+  ],
+  "answer": "Analyse du signalement de phishing par Amel Benali (Université d'Alger).\n\nContexte utilisateur: agent administratif au département Comptabilité, deux connexions récentes uniquement depuis Alger sur ThinkPad-AB — pas d'anomalie de localisation pour l'instant.\n\nCampagne identifiée: 'Faux Ministère ESRS — mise à jour identifiants', 14 signalements ce mois (cluster en expansion). Total des 5 campagnes algériennes connues ce mois: 122 signalements.\n\nObligations réglementaires applicables: Loi 18-07 Art. 38 — évaluer si une violation a eu lieu et notifier la CNDP sous 72h en cas de compromission de credentials confirmée.\n\nPrécédent sectoriel anonymisé: en mars 2024, une vague de phishing 'Ministère' a touché 14 universités algériennes avec un taux de clic moyen de 23%. Le présent signalement s'inscrit potentiellement dans une nouvelle vague.\n\nRecommandation: appliquer immédiatement le playbook phishing_p2 (réinitialisation mot de passe sous 15 min, MFA sous 30 min, vérification connexions 24h, blocage du domaine au mail gateway sous 60 min). Si plus de 5 cas similaires sont détectés dans les 10 prochaines minutes, le mode Crise s'active automatiquement.",
+  "final_delay_ms": 400
+}

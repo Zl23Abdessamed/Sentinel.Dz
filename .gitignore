@@ -1,0 +1,147 @@
+
+# =========================================================
+# 🔐 GLOBAL SECRET PROTECTION (ANY DEPTH IN REPO)
+# =========================================================
+
+# Environment files anywhere
+**/.env
+**/.env.*
+.env
+.env.*
+
+# Explicit overrides (safe examples only)
+!.env.example
+!.env.local.example
+
+# Secrets / keys anywhere
+**/*.key
+**/*.pem
+**/*.crt
+**/*.p12
+**/*.pfx
+**/*.token
+**/*.session
+
+# =========================================================
+# 🧠 GO BACKEND (ANY LOCATION)
+# =========================================================
+
+# Binaries
+**/*.exe
+**/*.dll
+**/*.so
+**/*.dylib
+**/*.out
+**/*.test
+
+# Build folders
+**/bin/
+**/build/
+**/dist/
+
+# Go modules
+go.work
+go.work.sum
+
+# Logs
+**/*.log
+
+# =========================================================
+# 💻 NEXT.JS / FRONTEND (ANY LOCATION)
+# =========================================================
+
+node_modules/
+**/node_modules/
+
+.next/
+**/.next/
+
+out/
+**/out/
+
+dist/
+**/dist/
+
+build/
+**/build/
+
+# Package logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Cache
+.pnpm-store/
+**/.cache/
+
+# =========================================================
+# 🗄️ DATABASE FILES (ANYWHERE)
+# =========================================================
+
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.sql
+
+# =========================================================
+# 🧪 TEST / COVERAGE
+# =========================================================
+
+coverage/
+**/coverage/
+*.coverprofile
+
+# =========================================================
+# ⚙️ OS FILES
+# =========================================================
+
+.DS_Store
+**/.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+
+# =========================================================
+# 🧑‍💻 IDE / EDITORS
+# =========================================================
+
+.vscode/
+**/.vscode/
+
+.idea/
+**/.idea/
+*.iml
+
+# =========================================================
+# 🐳 DOCKER
+# =========================================================
+
+docker-compose.override.yml
+
+# =========================================================
+# 📦 TEMP / CACHE (ANY DEPTH)
+# =========================================================
+
+tmp/
+**/tmp/
+
+temp/
+**/temp/
+
+.cache/
+**/.cache/
+
+# =========================================================
+# 📁 PROJECT-SPECIFIC SAFETY
+# =========================================================
+
+fallbacks/*
+!fallbacks/.gitkeep
+
+# =========================================================
+# 🚨 HARD SECURITY RULE (VERY IMPORTANT)
+# =========================================================
+# Block ANY file that looks like config secrets in ANY folder
+**/config/*.env
+**/configs/*.env
+**/secrets/*.env

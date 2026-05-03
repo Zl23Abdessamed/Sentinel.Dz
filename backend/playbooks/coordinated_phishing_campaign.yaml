@@ -1,0 +1,15 @@
+id: crisis_phishing_campaign
+name_fr: "Campagne de phishing coordonnée — Mode Crise"
+version: "1.0"
+description_fr: "Activé automatiquement quand le détecteur de vélocité atteint 5 signalements similaires en 10 minutes (cf. Velocity Monitor)."
+applies_to:
+  - { category: PHISHING, severity: "*" }
+steps:
+  - { step_fr: "Activer le mode Crise sur le dashboard (SLA × 3)", role: "RSSI", sla_minutes: 1 }
+  - { step_fr: "Diffuser un SMS bilingue à tous les employés (template prêt)", role: "RSSI", sla_minutes: 5 }
+  - { step_fr: "Bloquer le domaine d'origine sur tout le tenant", role: "RESPONDER", sla_minutes: 5 }
+  - { step_fr: "Notifier ASSI et DZ-CERT", role: "RSSI", sla_minutes: 30 }
+  - { step_fr: "Préparer le bulletin SENTINEL.DZ pour diffusion nationale", role: "RSSI", sla_minutes: 120 }
+regulatory_refs:
+  - "Décret 26-07"
+  - "Loi 18-07 Art. 38"

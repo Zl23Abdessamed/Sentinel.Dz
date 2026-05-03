@@ -1,0 +1,27 @@
+{
+  "category": "PHISHING",
+  "severity": "P2",
+  "title_fr": "Phishing présumé — clic sur lien ESRS et saisie de mot de passe",
+  "title_ar": "تصيد محتمل — نقر على رابط ESRS وإدخال كلمة المرور",
+  "summary_fr": "L'utilisateur signale avoir cliqué sur un lien provenant prétendument du Ministère de l'ESRS, puis saisi son mot de passe sur la page suivante. Forte probabilité de compromission d'identifiants — réponse P2 standard recommandée.",
+  "summary_ar": "أبلغ المستخدم عن النقر على رابط مزعوم من وزارة التعليم العالي، ثم إدخال كلمة المرور. احتمال كبير لتسرب بيانات الاعتماد. استجابة P2 موصى بها.",
+  "affected_user_email": "",
+  "affected_asset_id": "compte_o365_utilisateur",
+  "matched_campaign": "Faux Ministère ESRS — mise à jour identifiants",
+  "sla_minutes": 60,
+  "workflow_steps": [
+    { "step_fr": "Réinitialiser le mot de passe du compte affecté immédiatement", "role": "RESPONDER", "sla_minutes": 15 },
+    { "step_fr": "Activer MFA sur le compte si absent", "role": "RESPONDER", "sla_minutes": 30 },
+    { "step_fr": "Vérifier les connexions des 24 dernières heures", "role": "RESPONDER", "sla_minutes": 45 },
+    { "step_fr": "Bloquer le domaine d'origine au niveau du mail gateway", "role": "RESPONDER", "sla_minutes": 60 }
+  ],
+  "escalation_chain": ["RESPONDER", "RSSI", "DPO"],
+  "regulatory_refs": [
+    { "law": "Loi 18-07", "article": "Art. 38", "jurisdiction": "Algérie / CNDP", "deadline_hours": 72 },
+    { "law": "Décret 26-07", "article": "Coordination ASSI", "jurisdiction": "Algérie", "deadline_hours": 0 }
+  ],
+  "loi_18_07_triggered": true,
+  "confidence": 88,
+  "needs_clarification": false,
+  "clarifying_questions": []
+}

@@ -1,0 +1,17 @@
+id: suspicious_login_p2
+name_fr: "Connexion suspecte / prise de contrôle de compte"
+version: "1.0"
+description_fr: "Connexion depuis un emplacement, appareil ou heure inhabituels."
+applies_to:
+  - { category: SUSPICIOUS_LOGIN, severity: P1 }
+  - { category: SUSPICIOUS_LOGIN, severity: P2 }
+  - { category: SUSPICIOUS_LOGIN, severity: P3 }
+  - { category: ACCOUNT_TAKEOVER, severity: P1 }
+  - { category: ACCOUNT_TAKEOVER, severity: P2 }
+steps:
+  - { step_fr: "Forcer la déconnexion de toutes les sessions du compte", role: "RESPONDER", sla_minutes: 15 }
+  - { step_fr: "Vérifier l'historique des emails et fichiers accédés", role: "RESPONDER", sla_minutes: 60 }
+  - { step_fr: "Réinitialiser le mot de passe et activer MFA", role: "RESPONDER", sla_minutes: 30 }
+  - { step_fr: "Notifier l'utilisateur et collecter son récit", role: "RESPONDER", sla_minutes: 30 }
+regulatory_refs:
+  - "Loi 18-07 Art. 38"

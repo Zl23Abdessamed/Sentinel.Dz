@@ -1,0 +1,46 @@
+root:
+  question: "Est-ce une menace email (lien, pièce jointe) ?"
+  match: ["lien", "email", "courriel", "pièce jointe", "ministère", "esrs", "ccp", "poste"]
+  yes:
+    question: "L'utilisateur a-t-il saisi un mot de passe ?"
+    match: ["mot de passe", "password", "saisi", "tapé", "identifiants", "credentials"]
+    yes:
+      category: PHISHING
+      severity: P2
+      reason: "Credential field interaction"
+    no:
+      question: "Y a-t-il eu un clic ou une ouverture ?"
+      match: ["cliqué", "ouvert", "click", "téléchargé"]
+      yes:
+        category: PHISHING
+        severity: P3
+        reason: "Click without credential entry"
+      no:
+        category: PHISHING
+        severity: P4
+        reason: "Email reçu sans interaction"
+  no:
+    question: "Appareil perdu ou volé ?"
+    match: ["perdu", "volé", "usb", "portable", "téléphone", "ordinateur", "vol"]
+    yes:
+      category: LOST_DEVICE
+      severity: P3
+      reason: "Device loss reported"
+    no:
+      question: "Fichiers chiffrés ou demande de rançon ?"
+      match: ["chiffré", "rançon", "ransomware", "bitcoin", "déchiffrer"]
+      yes:
+        category: RANSOMWARE
+        severity: P1
+        reason: "Encryption / ransom note observed"
+      no:
+        question: "Connexion ou compte suspect ?"
+        match: ["connexion", "login", "depuis", "étrange", "inhabituel", "hanoï", "suspecte"]
+        yes:
+          category: SUSPICIOUS_LOGIN
+          severity: P2
+          reason: "Unusual sign-in detected"
+        no:
+          category: OTHER
+          severity: P4
+          reason: "Non classifié — clarification requise"

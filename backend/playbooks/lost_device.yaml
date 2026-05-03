@@ -1,0 +1,16 @@
+id: lost_device_p3
+name_fr: "Perte ou vol d'appareil"
+version: "1.0"
+description_fr: "Procédure standard suite à la perte ou au vol d'un appareil professionnel."
+applies_to:
+  - { category: LOST_DEVICE, severity: P2 }
+  - { category: LOST_DEVICE, severity: P3 }
+  - { category: LOST_DEVICE, severity: P4 }
+steps:
+  - { step_fr: "Verrouiller l'appareil à distance via MDM", role: "RESPONDER", sla_minutes: 30 }
+  - { step_fr: "Révoquer les sessions actives du compte", role: "RESPONDER", sla_minutes: 30 }
+  - { step_fr: "Réinitialiser les credentials de l'utilisateur", role: "RESPONDER", sla_minutes: 60 }
+  - { step_fr: "Déclarer la perte (police si vol confirmé)", role: "RESPONDER", sla_minutes: 240 }
+regulatory_refs:
+  - "Loi 18-07 Art. 38"
+  - "Loi 18-04"

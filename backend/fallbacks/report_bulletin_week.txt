@@ -1,0 +1,44 @@
+## النشرة الأسبوعية
+
+## Bulletin SENTINEL.DZ — Semaine 18
+
+## 1. Synthèse exécutive
+
+La semaine écoulée a été marquée par une intensification des campagnes de phishing ciblant les institutions publiques algériennes. Cinq incidents P2 simultanés liés à la campagne « Faux Ministère ESRS » ont déclenché le mode Crise pour la première fois depuis le déploiement de SENTINEL.DZ. Aucun incident majeur (P1) n'a été clôturé sans notification CNDP dans les délais réglementaires. Le total des signalements croît de 22 % par rapport à la semaine précédente, reflétant à la fois une augmentation réelle de l'activité adversaire et une meilleure adoption des canaux de signalement (voix Darija et bookmarklet).
+
+## 2. Incidents marquants de la semaine
+
+- **Phishing institutionnel (universités)** — vague coordonnée de cinq signalements en moins de dix minutes, attribuée à la campagne « Faux Ministère ESRS — mise à jour identifiants ». Mode Crise activé automatiquement, SLA compressés par trois, blocage du domaine d'origine sous quinze minutes.
+- **Connexion suspecte (santé publique)** — accès depuis l'Asie du Sud-Est sur un compte cadre; aucune exfiltration confirmée; MFA imposée et sessions révoquées sous trente minutes.
+- **Perte d'appareil USB (établissement universitaire)** — clé contenant des notes étudiantes; évaluation CNDP en cours; recommandation de chiffrement systématique étendue à tous les supports amovibles.
+- **Ransomware contenu (secteur bancaire)** — détection précoce sur poste comptable; isolation réseau effective sous cinq minutes; sauvegardes saines confirmées; restauration sans paiement.
+
+## 3. Tendances et campagnes actives
+
+Les cinq campagnes de phishing les plus actives ce mois-ci totalisent 122 signalements, dont :
+
+- *Faux Algérie Poste — colis bloqué* : 47 signalements (catégorie livraison)
+- *Faux CCP — votre compte sera fermé* : 31 (banque)
+- *Faux Sonelgaz — facture impayée* : 22 (utilité)
+- *Faux Ministère ESRS — mise à jour identifiants* : 14 (institutions publiques)
+- *Faux ARPCE — vérification opérateur* : 8 (télécom)
+
+La campagne ESRS connaît une croissance hebdomadaire de 90 % et s'inscrit dans une tendance régionale plus large d'usurpation d'identité institutionnelle.
+
+## 4. Alertes réglementaires
+
+Aucun changement législatif majeur durant la semaine. Rappel des obligations actives :
+
+- **Loi 18-07** Art. 38 — Notification CNDP sous 72 heures pour toute violation de données personnelles. Délai impératif, opposable.
+- **Décret 26-07** (en vigueur depuis janvier 2026) — Coordination ASSI obligatoire pour toute institution publique algérienne. Une circulaire de rappel est attendue dans les semaines à venir.
+- **Loi 09-04** modifiée 16-02 — Préservation des preuves numériques en cas d'incident relevant de la cybercriminalité.
+
+## 5. Recommandations opérationnelles
+
+- Diffuser un bulletin d'alerte interne sur la campagne « Faux Ministère ESRS » à l'ensemble du personnel administratif d'ici 24 heures.
+- Activer le bookmarklet SENTINEL.DZ sur les postes administratifs n'ayant pas encore l'extension; objectif d'adoption de 80 % d'ici fin de mois.
+- Tester la procédure de notification CNDP sur un incident fictif P2 pour valider le délai opérationnel interne.
+- Évaluer le déploiement de bannières « External Sender » sur les passerelles mail des institutions partenaires.
+- Programmer un exercice de mode Crise (simulation 5-en-10-min) avec l'équipe RSSI au cours du prochain trimestre.
+
+— Bulletin SENTINEL.DZ · Boîte Noire SHA-256 vérifiée

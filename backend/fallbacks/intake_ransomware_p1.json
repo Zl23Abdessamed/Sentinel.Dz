@@ -1,0 +1,29 @@
+{
+  "category": "RANSOMWARE",
+  "severity": "P1",
+  "title_fr": "Ransomware actif — fichiers chiffrés sur poste comptable",
+  "title_ar": "برنامج فدية نشط — ملفات مشفرة على محطة المحاسبة",
+  "summary_fr": "L'utilisateur signale que ses fichiers professionnels apparaissent chiffrés avec une note de rançon. Confinement immédiat requis : isolation réseau, notification RSSI, vérification des sauvegardes.",
+  "summary_ar": "أبلغ المستخدم عن تشفير ملفاته المهنية مع رسالة فدية. مطلوب احتواء فوري: عزل شبكي، إخطار مسؤول الأمن، التحقق من النسخ الاحتياطية.",
+  "affected_user_email": "",
+  "affected_asset_id": "poste_comptabilite_DELL",
+  "matched_campaign": "",
+  "sla_minutes": 15,
+  "workflow_steps": [
+    { "step_fr": "Isoler le poste du réseau immédiatement", "role": "RESPONDER", "sla_minutes": 5 },
+    { "step_fr": "Notifier le RSSI et la direction", "role": "RESPONDER", "sla_minutes": 10 },
+    { "step_fr": "Identifier la souche et l'étendue du chiffrement", "role": "RSSI", "sla_minutes": 30 },
+    { "step_fr": "Vérifier l'intégrité des sauvegardes", "role": "RESPONDER", "sla_minutes": 45 },
+    { "step_fr": "Notifier CNDP sous 72h", "role": "DPO", "sla_minutes": 720 }
+  ],
+  "escalation_chain": ["RESPONDER", "RSSI", "DPO", "DIRECTION"],
+  "regulatory_refs": [
+    { "law": "Loi 18-07", "article": "Art. 38", "jurisdiction": "Algérie / CNDP", "deadline_hours": 72 },
+    { "law": "Décret 26-07", "article": "Coordination ASSI", "jurisdiction": "Algérie", "deadline_hours": 0 },
+    { "law": "Loi 09-04", "article": "Cybercriminalité", "jurisdiction": "Algérie", "deadline_hours": 0 }
+  ],
+  "loi_18_07_triggered": true,
+  "confidence": 92,
+  "needs_clarification": false,
+  "clarifying_questions": []
+}

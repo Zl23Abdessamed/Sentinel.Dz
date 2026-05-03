@@ -1,0 +1,27 @@
+{
+  "category": "LOST_DEVICE",
+  "severity": "P3",
+  "title_fr": "Perte d'une clé USB contenant des données universitaires",
+  "title_ar": "فقدان مفتاح USB يحتوي على بيانات جامعية",
+  "summary_fr": "L'utilisateur signale la perte d'une clé USB contenant des notes étudiantes et documents administratifs. Verrouillage à distance impossible (USB), révocation des accès et notification CNDP à évaluer.",
+  "summary_ar": "أبلغ المستخدم عن فقدان مفتاح USB يحتوي على درجات الطلاب ووثائق إدارية. القفل عن بعد غير ممكن، يلزم إلغاء الوصول وتقييم إخطار CNDP.",
+  "affected_user_email": "",
+  "affected_asset_id": "usb_drive_user",
+  "matched_campaign": "",
+  "sla_minutes": 240,
+  "workflow_steps": [
+    { "step_fr": "Évaluer la sensibilité des données stockées sur la clé", "role": "RESPONDER", "sla_minutes": 30 },
+    { "step_fr": "Notifier l'utilisateur sur les bonnes pratiques de chiffrement USB", "role": "RESPONDER", "sla_minutes": 60 },
+    { "step_fr": "Évaluer la nécessité de notification CNDP (si données personnelles)", "role": "DPO", "sla_minutes": 240 },
+    { "step_fr": "Déclarer la perte au registre interne d'incidents", "role": "RESPONDER", "sla_minutes": 120 }
+  ],
+  "escalation_chain": ["RESPONDER", "DPO"],
+  "regulatory_refs": [
+    { "law": "Loi 18-07", "article": "Art. 38", "jurisdiction": "Algérie / CNDP", "deadline_hours": 72 },
+    { "law": "Loi 18-04", "article": "Données en transfert", "jurisdiction": "Algérie", "deadline_hours": 0 }
+  ],
+  "loi_18_07_triggered": true,
+  "confidence": 75,
+  "needs_clarification": false,
+  "clarifying_questions": []
+}
